@@ -8,18 +8,22 @@ Para cada página lanza N peticiones con C hilos en paralelo y reporta:
 % de respuestas 200, latencia promedio, p95, máxima y peticiones por segundo.
 Solo usa la librería estándar.
 """
+import json
 import statistics
 import sys
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else sys.exit(__doc__)
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 300
 C = int(sys.argv[3]) if len(sys.argv) > 3 else 30
-ENDPOINTS = ["/", "/proyectos/portafolio-academico-nube.html", "/styles.css",
-             "/img/portafolio-nube.png", "/no-existe.html"]
+# primer proyecto del json
+DATOS = Path(__file__).resolve().parent.parent / "app" / "site" / "proyectos.json"
+P = json.loads(DATOS.read_text(encoding="utf-8"))["proyectos"][0]
+ENDPOINTS = ["/", f"/proyectos/{P['id']}.html", "/styles.css", f"/{P['imagen']}", "/no-existe.html"]
 
 
 def pedir(url):
