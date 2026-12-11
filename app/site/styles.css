@@ -17,3 +17,6 @@ main { max-width: 1040px; margin: 0 auto; padding: 32px 20px; }
 .detalle .meta { margin: 0 0 16px; }
 .boton { display: inline-block; background: #1d3557; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; }
 footer { text-align: center; color: #7b8794; font-size: .85rem; padding: 24px; }
+/* teclado */
+a:focus-visible { outline: 3px solid #e63946; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tarjeta { transition: none; } .tarjeta:hover { transform: none; } }
