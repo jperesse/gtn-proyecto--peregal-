@@ -22,13 +22,14 @@ def e(texto):
     return html.escape(str(texto or ""))
 
 
-def pagina(titulo, cuerpo, raiz=""):
+def pagina(titulo, cuerpo, raiz="", descripcion=""):
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title>
+<meta name="description" content="{e(descripcion)}">
 <link rel="stylesheet" href="{raiz}styles.css">
 </head>
 <body>
@@ -96,7 +97,7 @@ def main():
   <p><a href="../index.html">← Volver al portafolio</a></p>
 </article>"""
         (DIST / "proyectos" / f"{pid}.html").write_text(
-            pagina(p["titulo"], detalle, raiz="../"), encoding="utf-8")
+            pagina(p["titulo"], detalle, raiz="../", descripcion=p.get("resumen")), encoding="utf-8")
 
     inicio = f"""<section class="intro">
   <h1>Proyectos destacados</h1>
@@ -105,7 +106,8 @@ def main():
 <section class="rejilla">
 {chr(10).join(tarjetas)}
 </section>"""
-    (DIST / "index.html").write_text(pagina("Portafolio académico", inicio), encoding="utf-8")
+    (DIST / "index.html").write_text(pagina("Portafolio académico", inicio,
+               descripcion=f"Proyectos destacados de {datos.get('programa', '')}"), encoding="utf-8")
     (DIST / "404.html").write_text(
         pagina("Página no encontrada", '<h1>Página no encontrada</h1><p><a href="/index.html">Ir al inicio</a></p>', raiz="/"),
         encoding="utf-8")
